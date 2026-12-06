@@ -758,6 +758,11 @@ const JUEGOS = [
     amuleto:{ dex:['lumiose-city', 'hyperspace', 'mega-za'], excluir:[], premio:'Volcanion variocolor', etiqueta:'Pokédex de Luminalia, Hiperespacio y megaevoluciones',
       texto:'en Z-A el Amuleto Iris <b>no</b> se consigue completando la Pokédex: es el premio de las peticiones de investigación de Mable (hasta el nivel 50). Completar la Pokédex de Luminalia, la del Hiperespacio (DLC Megadimensión) y la de megaevoluciones da un <b>Volcanion variocolor</b> en Pokémon HOME. Cada Pokémon tiene que estar capturado en Z-A. En la pestaña Megaevoluciones, márcala cuando la registres (en Detalles sale dónde está su megapiedra).',
       donde:'Pasa los Pokémon a Pokémon HOME y confirma la Pokédex completa en la pestaña Juegos para recibirlo.' } },
+  { id:'bw', nombre:'Negro / Blanco', clave:'pokedex-bw',
+    dex:[{id:'unova-bw', nombre:'Teselia (156)'}, {id:'national-bw', nombre:'Nacional (649)'}],
+    amuleto:{ dex:'unova-bw', excluir:[494, 647, 648, 649], premio:'Diploma',
+      texto:'estos juegos no tienen Amuleto Iris (llegó en Negro 2 y Blanco 2). Al completar la Pokédex de Teselia te dan el <b>Diploma</b>: en el juego basta con haberlos <b>visto</b>, aquí se marcan al capturarlos. <b>Los singulares no cuentan</b>: Victini, Keldeo, Meloetta y Genesect. Los exclusivos de la otra versión se consiguen por intercambio. Muchos Pokémon de otras regiones solo llegan con la Pokétransferencia desde los juegos de la cuarta generación.',
+      donde:'Habla con el diseñador del juego en la última planta del edificio de Game Freak, en Ciudad Porcelana.' } },
   { id:'frlg', nombre:'Rojo Fuego / Verde Hoja', clave:'pokedex-frlg',
     dex:[{id:'kanto-frlg', nombre:'Kanto (151)'}, {id:'national-frlg', nombre:'Nacional (386)'}],
     amuleto:{ dex:'kanto-frlg', excluir:[151], premio:'Diploma',
@@ -783,6 +788,8 @@ const JUEGOS_EN = {
   za: {nombre: 'Pokémon Legends: Z-A', dex: ['Lumiose (232)', 'Hyperspace (132)', 'Mega Evolutions (92)'], premio: 'Shiny Volcanion', etiqueta: 'Lumiose, Hyperspace and Mega Evolution Pokédexes',
     texto: 'in Z-A the Shiny Charm is <b>not</b> earned by completing the Pokédex: it is the reward for Mable\u2019s research requests (up to level 50). Completing the Lumiose, Hyperspace (Mega Dimension DLC) and Mega Evolution Pokédexes gives a <b>Shiny Volcanion</b> in Pokémon HOME. Every Pokémon must be caught in Z-A. In the Mega Evolutions tab, mark each one when you register it (Details shows where its Mega Stone is).',
     donde: 'Move the Pokémon to Pokémon HOME and confirm the completed Pokédex in the Games tab to receive it.'},
+  bw: {nombre: 'Black / White', dex: ['Unova (156)', 'National (649)'], premio: 'Diploma', texto: 'these games don\u2019t have the Shiny Charm (it arrived in Black 2 and White 2). Completing the Unova Pokédex gets you the <b>Diploma</b>: in the game you only need to have <b>seen</b> them, here you mark them when caught. <b>Mythical Pokémon don\u2019t count</b>: Victini, Keldeo, Meloetta and Genesect. The other version\u2019s exclusives can be obtained by trading. Many Pokémon from other regions only arrive via Poké Transfer from the Gen 4 games.',
+    donde: 'Talk to the game designer on the top floor of the Game Freak building in Castelia City.'},
   frlg: {nombre: 'FireRed / LeafGreen', dex: ['Kanto (151)', 'National (386)'], premio: 'Diploma', texto: 'these games don\u2019t have the Shiny Charm (it arrived in Gen 5). <b>Catching</b> the 150 Kanto Pokémon gets you the <b>Diploma</b>. <b>Mew doesn\u2019t count.</b> The other version\u2019s exclusives can be obtained by local trading. The National Pokédex can\u2019t be completed on Switch: many Pokémon only came from Ruby, Sapphire, Emerald, Colosseum or XD.',
     donde: 'Talk to the game designer on the top floor of Celadon Mansion, in Celadon City.'},
   home: {nombre: 'Pokémon HOME (living dex)', dex: ['National (1025)'], premio: 'Living dex', etiqueta: 'National Pokédex', texto: 'mark here the Pokémon you have stored in Pokémon HOME to track your living dex (one of each species). Details shows where to get each one in the Switch games.', donde: ''},
@@ -912,8 +919,8 @@ let vista = [];   // ids que se ven ahora en la lista
 let fTipo = '', fZona = '', fVersion = '', fGen = '', fColor = '', orden = leer('pokedex-orden', 'num');
 let ZONAS = {};   // nombre de la zona -> Set de ids (del juego actual)
 
-const VERSIONES = EN ? {lgpe:['Pikachu', 'Eevee'], swsh:['Sword', 'Shield'], bdsp:['Brilliant Diamond', 'Shining Pearl'], sv:['Scarlet', 'Violet'], frlg:['FireRed', 'LeafGreen']}
-  : {lgpe:['Pikachu', 'Eevee'], swsh:['Espada', 'Escudo'], bdsp:['Diamante Brillante', 'Perla Reluciente'], sv:['Escarlata', 'Púrpura'], frlg:['Rojo Fuego', 'Verde Hoja']};
+const VERSIONES = EN ? {lgpe:['Pikachu', 'Eevee'], swsh:['Sword', 'Shield'], bdsp:['Brilliant Diamond', 'Shining Pearl'], sv:['Scarlet', 'Violet'], bw:['Black', 'White'], frlg:['FireRed', 'LeafGreen']}
+  : {lgpe:['Pikachu', 'Eevee'], swsh:['Espada', 'Escudo'], bdsp:['Diamante Brillante', 'Perla Reluciente'], sv:['Escarlata', 'Púrpura'], bw:['Negro', 'Blanco'], frlg:['Rojo Fuego', 'Verde Hoja']};
 const COLOR_TIPO = {Normal:'#9a9d9f',Fuego:'#e8562b',Agua:'#3a86ee',Planta:'#3fa34d','Eléctrico':'#d9a600',Hielo:'#38bdd8',Lucha:'#e3711a',Veneno:'#9b51d0',Tierra:'#9a6a33',Volador:'#7aa7e8','Psíquico':'#ec4c86',Bicho:'#8ea21c',Roca:'#ad9f6d',Fantasma:'#6f4a8e','Dragón':'#5468e8',Siniestro:'#5b4c4a',Acero:'#5f9db3',Hada:'#e472d6'};
 const LISTA_TIPOS = ['Normal','Fuego','Agua','Planta','Eléctrico','Hielo','Lucha','Veneno','Tierra','Volador','Psíquico','Bicho','Roca','Fantasma','Dragón','Siniestro','Acero','Hada'];
 
@@ -1010,7 +1017,7 @@ function marcar(id, si){
 const idsJuego = () => new Set(juego.dex.flatMap(d => DEX[d.id].map(p => p[1])));
 
 // Orden del selector: HOME primero y después del juego más nuevo al más viejo (por fecha de lanzamiento original)
-const ORDEN_JUEGOS = ['home', 'za', 'sv', 'pla', 'bdsp', 'swsh', 'lgpe', 'frlg'];
+const ORDEN_JUEGOS = ['home', 'za', 'sv', 'pla', 'bdsp', 'swsh', 'lgpe', 'bw', 'frlg'];
 $('#juego').innerHTML = ORDEN_JUEGOS.map(id => JUEGOS.find(j => j.id === id)).filter(Boolean)
   .map(j => `<option value="${j.id}">${j.nombre}</option>`).join('');
 $('#juego').value = juego.id;
@@ -1237,8 +1244,8 @@ $('#borrar').onclick = () => {
 };
 
 /* ---------- Ver Spawn ---------- */
-const NOMBRE_JUEGO = EN ? {home:'the Switch games', lgpe:"Let's Go, Pikachu! / Eevee!", swsh:'Sword / Shield', bdsp:'Brilliant Diamond / Shining Pearl', pla:'Legends: Arceus', sv:'Scarlet / Violet', za:'Pokémon Legends: Z-A', frlg:'FireRed / LeafGreen'}
-  : {home:'los juegos de Switch', lgpe:"Let's Go, Pikachu! / Eevee!", swsh:'Espada / Escudo', bdsp:'Diamante Brillante / Perla Reluciente', pla:'Leyendas: Arceus', sv:'Escarlata / Púrpura', za:'Leyendas Pokémon: Z-A', frlg:'Rojo Fuego / Verde Hoja'};
+const NOMBRE_JUEGO = EN ? {home:'the Switch games', lgpe:"Let's Go, Pikachu! / Eevee!", swsh:'Sword / Shield', bdsp:'Brilliant Diamond / Shining Pearl', pla:'Legends: Arceus', sv:'Scarlet / Violet', za:'Pokémon Legends: Z-A', bw:'Black / White', frlg:'FireRed / LeafGreen'}
+  : {home:'los juegos de Switch', lgpe:"Let's Go, Pikachu! / Eevee!", swsh:'Espada / Escudo', bdsp:'Diamante Brillante / Perla Reluciente', pla:'Leyendas: Arceus', sv:'Escarlata / Púrpura', za:'Leyendas Pokémon: Z-A', bw:'Negro / Blanco', frlg:'Rojo Fuego / Verde Hoja'};
 const ZOOM = {hisui:1.6, galar:1.1, lumiose:1};          // aumento del mapa en la vista acercada
 const ZOOM_PIXEL = 4;                           // mapas pequeños (Kanto y Sinnoh)
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1478,7 +1485,7 @@ function lineaEvolutiva(id){
 
 /* ---------- Movimientos ---------- */
 const movNom = m => EN ? (m[2] || m[0]) : m[0];
-const ORDEN_MOVS = ['sv', 'za', 'pla', 'swsh', 'bdsp', 'lgpe', 'frlg'];
+const ORDEN_MOVS = ['sv', 'za', 'pla', 'swsh', 'bdsp', 'lgpe', 'bw', 'frlg'];
 async function movimientosDe(id){
   const pid = MEGAS.base[id] || (forma(id) || [id])[0];
   const juegos = juego.home ? ORDEN_MOVS : [juego.id];
@@ -1507,6 +1514,7 @@ const CRIA_JUEGO = {
   swsh: {lugar: L('déjalos en la guardería de la Ruta 5 o en la del Área Silvestre (Valle Entrepuentes)', 'leave them at the Route 5 Nursery or the Wild Area Nursery (Bridge Field)'), incienso: true},
   bdsp: {lugar: L('déjalos en la guardería del Pueblo Sosiego (Ruta 209)', 'leave them at the Solaceon Town Pokémon Nursery (Route 209)'), incienso: true},
   sv:   {lugar: L('llévalos en el equipo, haz un picnic y busca el huevo en la cesta', 'keep them in your party, have a picnic and check the basket for the Egg'), incienso: false},
+  bw:   {lugar: L('déjalos en la guardería de la Ruta 3', 'leave them at the Route 3 Day Care'), incienso: true},
   frlg: {lugar: L('déjalos en la guardería de la Ruta 5 o en la de Isla Quarta', 'leave them at the Route 5 Day Care or the Four Island Day Care'), incienso: true},
 };
 const nomEs = i => nomVis(i, nombrePokeGlobal(i));
@@ -1527,6 +1535,7 @@ function infoCria(id){
   if (CRIA[base] && base !== 132 && base !== 490) {
     const arbol = EVO[EVO_IDX[base]];
     const linea = []; if (arbol) (function rec(n){ linea.push(n[0]); n[2].forEach(([, x]) => rec(x)); })(arbol); else linea.push(base);
+    if (!juego.home) { const enJ = idsJuego(); for (let k = linea.length - 1; k >= 0; k--) if (linea[k] !== base && !enJ.has(linea[k])) linea.splice(k, 1); }
     let crian = linea.filter(i => CRIA[i] && !CRIA[i][0].includes('no-eggs') && i !== 132);
     if (base === 489) crian = [490, ...crian.filter(i => i !== 490)];
     if (crian.length) {
@@ -1571,7 +1580,7 @@ function resumenCria(id){
     : L(`, sin el ${esc(ic.inc.nombre)}`, `, without the ${esc(ic.inc.nombre)}`);
   const sale = ic.nace === ic.base ? L(`Del huevo sale ${esc(nom)}.`, `The Egg hatches into ${esc(nom)}.`)
     : L(`Del huevo sale ${esc(nomEs(ic.nace))}; luego evoluciónalo hasta ${esc(nom)}.`, `The Egg hatches into ${esc(nomEs(ic.nace))}; then evolve it into ${esc(nom)}.`);
-  const donde = juego.home ? L(' (en Espada / Escudo, Diamante Brillante / Perla Reluciente, Escarlata / Púrpura o Rojo Fuego / Verde Hoja)', ' (in Sword / Shield, Brilliant Diamond / Shining Pearl, Scarlet / Violet or FireRed / LeafGreen)') : '';
+  const donde = juego.home ? L(' (en Espada / Escudo, Diamante Brillante / Perla Reluciente, Escarlata / Púrpura, Negro / Blanco o Rojo Fuego / Verde Hoja)', ' (in Sword / Shield, Brilliant Diamond / Shining Pearl, Scarlet / Violet, Black / White or FireRed / LeafGreen)') : '';
   return `<div class="criaya"><span class="ico" aria-hidden="true">🥚</span><div><b>${L('Para criarlo', 'To breed it')}:</b> ${L('junta', 'pair')} ${quien} ${parejaCria(ic)}${incienso}${donde}. ${sale} <a href="#secCria" onclick="document.getElementById('secCria').scrollIntoView({behavior:'smooth'});return false">${L('Ver pasos', 'See steps')} ↓</a></div></div>`;
 }
 // Crianza: cómo conseguir ESTE Pokémon criando (a quién juntar, qué sale del huevo y si hay que evolucionarlo)
@@ -1583,6 +1592,7 @@ async function pintarCrianza(id){
   // Línea evolutiva completa y quiénes de ella pueden criar (los bebés y los legendarios no ponen huevos)
   const arbol = EVO[EVO_IDX[base]];
   const linea = []; if (arbol) (function rec(n){ linea.push(n[0]); n[2].forEach(([, x]) => rec(x)); })(arbol); else linea.push(base);
+  if (!juego.home) { const enJ = idsJuego(); for (let k = linea.length - 1; k >= 0; k--) if (linea[k] !== base && !enJ.has(linea[k])) linea.splice(k, 1); }   // solo los que existen en el juego (sin Sylveon en Rojo Fuego, por ejemplo)
   const crian = linea.filter(i => CRIA[i] && !CRIA[i][0].includes('no-eggs') && i !== 132);
   const conIncienso = linea.map(i => CRIA[i]).find(c => c && c[5]);       // la línea tiene un bebé que necesita incienso
   const raiz = CRIA[base][3];
@@ -2346,6 +2356,8 @@ const CAZA = {
   za: {base: 4096, opciones: [
     {k: 'donut', t: L('Poder Brillo (dónut)', 'Sparkling Power (donut)'), v: [[0, '—'], [1, L('Nivel 1', 'Level 1')], [2, L('Nivel 2', 'Level 2')], [3, L('Nivel 3', 'Level 3')]]},
     {k: 'amuleto', t: L('Amuleto Iris', 'Shiny Charm'), si: 3}]},
+  bw: {base: 8192, metodos: [['normal', L('Salvaje', 'Wild')], ['masuda', L('Método Masuda (huevos)', 'Masuda method (eggs)')]], opciones: [],
+    extra: c => c.metodo === 'masuda' ? 5 : 0, nota: L('Negro y Blanco no tienen Amuleto Iris (llegó en Negro 2 y Blanco 2).', 'Black and White don\u2019t have the Shiny Charm (it arrived in Black 2 and White 2).')},
   frlg: {base: 8192, opciones: [], nota: L('En Rojo Fuego / Verde Hoja no hay forma de mejorar la probabilidad.', 'There is no way to improve the odds in FireRed / LeafGreen.')}
 };
 const cazaK = () => juego.clave + '-caza';

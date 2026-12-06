@@ -8,6 +8,7 @@ Seguimiento personal de la Pokédex de los juegos principales de Pokémon que se
 - Leyendas: Arceus
 - Escarlata / Púrpura (con Noroteo y Arándano)
 - Leyendas Pokémon: Z-A (con el Hiperespacio del DLC Megadimensión)
+- Negro / Blanco (Teselia y Nacional), con ubicaciones por estación, exclusivos de cada versión, movimientos y dónde conseguir los objetos de evolución (datos de PokeAPI y Serebii.net)
 - Rojo Fuego / Verde Hoja (Kanto y Nacional)
 - Pokémon HOME: Pokédex viviente con los 1025 Pokémon y dónde conseguir cada uno en los juegos de Switch
 
@@ -43,7 +44,7 @@ Otras herramientas:
 
 Los datos van en `datos/` y se cargan solo cuando hacen falta, para que la página abra rápido.
 
-Cada juego tiene una pestaña con lo que te falta para su premio: el Amuleto Iris, el Volcanion variocolor de Z-A o el Diploma de Rojo Fuego / Verde Hoja.
+Cada juego tiene una pestaña con lo que te falta para su premio: el Amuleto Iris, el Volcanion variocolor de Z-A o el Diploma de Negro / Blanco y de Rojo Fuego / Verde Hoja.
 
 ## Qué hace
 
