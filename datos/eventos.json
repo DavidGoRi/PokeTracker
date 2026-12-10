@@ -1,7 +1,25 @@
 {
- "actualizado": "2026-12-09",
+ "actualizado": "2026-12-10",
  "fuente": "Serebii.net",
  "eventos": [
+  {
+   "juego": "za",
+   "tipo": "codigo-compartido",
+   "titulo": "Shiny Yveltal Distribution",
+   "regiones": [
+    [
+     "Global",
+     "2026-12-10",
+     "2027-02-04"
+    ]
+   ],
+   "ids": [
+    717
+   ],
+   "shiny": true,
+   "alfa": false,
+   "codigo": "ENJ0YH0L1DAYS"
+  },
   {
    "juego": "za",
    "tipo": "codigo-compartido",
